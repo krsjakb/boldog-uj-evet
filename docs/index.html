@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="hu">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="theme-color" content="#050914">
+<title>Újévi meglepetés vár rád</title>
+<meta name="description" content="Érintsd meg a csillagot, és nézd meg, mit rejt a hógömb!">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="hu_HU">
+<meta property="og:title" content="Újévi meglepetés vár rád ✨">
+<meta property="og:description" content="Érintsd meg a csillagot, és nézd meg, mit rejt a hógömb!">
+<meta property="og:url" content="https://krsjakb.github.io/boldog-uj-evet/">
+<meta property="og:image" content="https://krsjakb.github.io/boldog-uj-evet/img/kep.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="img/ikon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/bodoni-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css?v=54fb9e60">
+</head>
+<body>
+<main>
+  <canvas id="scene" aria-hidden="true"></canvas>
+  <p id="loading" role="status">Egy pillanat…</p>
+
+  <header id="intro" inert>
+    <h1 id="name">Bálint</h1>
+    <p>újévi meglepetéssel készült neked</p>
+  </header>
+
+  <button class="spot" id="lantern" type="button" aria-label="Lámpás" disabled></button>
+  <button class="spot" id="globe" type="button" aria-label="Hógömb" disabled></button>
+  <button class="spot" id="star" type="button" aria-label="Csillag" disabled></button>
+  <i id="ring" aria-hidden="true"></i>
+  <button id="hint" type="button" inert></button>
+  <output id="count" aria-live="assertive"></output>
+  <p id="whisper" inert><span>Hajolj közelebb, apró betűs:</span><b id="tiny"></b></p>
+
+  <section id="card" aria-labelledby="wish" inert>
+    <h2 id="wish" tabindex="-1">Boldog új évet!</h2>
+    <p>Hozzon 2027 sok egészséget, nevetést és csupa jó meglepetést!</p>
+    <p class="from">Szeretettel <b id="signature">Bálint</b></p>
+    <p id="sorry"></p>
+  </section>
+
+  <section id="share" aria-label="Továbbküldés" inert>
+    <form novalidate>
+      <label for="sender">Most te jössz: ijessz meg valakit!</label>
+      <div class="row"><input id="sender" maxlength="32" placeholder="A te neved" autocomplete="given-name" enterkeyhint="done"><button type="submit">Elkészítem</button></div>
+    </form>
+    <div id="ready" hidden>
+      <h3 id="ready-title"></h3>
+      <div class="row"><button id="send" type="button">Küldés</button><a id="whatsapp" target="_blank" rel="noopener">WhatsApp</a><button id="copy" type="button">Link másolása</button></div>
+    </div>
+    <p id="note" role="status"></p>
+    <button id="again" type="button">Megnézem újra</button>
+  </section>
+
+  <button id="sound" type="button" aria-pressed="false" aria-label="Némítás">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5h3.5L12 5.5v13l-4.500-4H4z"/><path class="waves" d="M15.500 9a4.200 4.200 0 0 1 0 6M18 6.500a7.800 7.800 0 0 1 0 11"/><path class="cross" d="m16 9.500 5 5m0-5-5 5"/></svg>
+  </button>
+  <canvas id="veil" aria-hidden="true" hidden></canvas>
+</main>
+<script type="module" src="app.js?v=54fb9e60"></script>
+</body>
+</html>
