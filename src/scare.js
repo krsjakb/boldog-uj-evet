@@ -43,7 +43,7 @@ export function createScare(canvas, base, { reducedMotion }) {
       return new Promise((resolve) => {
         let ms = 0, last = performance.now();
         const tick = (now) => {
-          ms += Math.min(50, Math.max(0, now - last)); last = now;
+          ms += Math.min(250, Math.max(0, now - last)); last = now;
           if (ms >= LENGTH) { x.globalCompositeOperation = 'source-over'; x.fillStyle = '#000'; x.fillRect(0, 0, W, H); resolve(); return; }
           draw(x, W, H, ms / 1000); requestAnimationFrame(tick);
         };
